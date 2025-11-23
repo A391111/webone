@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hatsune Miku | The Sound of the Future</title>
+    <!-- Google Fonts for that Cyber/Anime aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;800&family=Orbitron:wght@500;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicon (Inline SVG for Miku Tie/Icon) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2210%22 y=%2210%22 width=%2280%22 height=%2280%22 fill=%22%2339C5BB%22 rx=%2220%22/><path d=%22M30 30 L70 30 L50 70 Z%22 fill=%22%23E4007F%22/></svg>">
+
+    <style>
+        :root {
+            --miku-teal: #39C5BB;
+            --miku-teal-dark: #2a9e96;
+            --miku-pink: #E4007F;
+            --miku-dark: #121212;
+            --miku-gray: #252525;
+            --text-light: #f0f0f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'M PLUS 1p', sans-serif;
+            background-color: var(--miku-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            /* Custom Cursor Fallback */
+            cursor: crosshair; 
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--miku-dark);
+            border-left: 1px solid #333;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--miku-teal), var(--miku-pink));
+            border-radius: 6px;
+            border: 3px solid var(--miku-dark);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--miku-teal);
+        }
+
+        /* --- Header / Hero Carousel --- */
+        header {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 4px solid var(--miku-pink);
+        }
+
+        .carousel-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1s ease-in-out;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        .carousel-bg.active {
+            opacity: 0.6; /* Dimmed for text readability */
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(18,18,18,0.3), rgba(18,18,18,1));
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--miku-teal), 0 0 20px var(--miku-teal);
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--miku-teal);
+            margin-bottom: 30px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* --- Main Content --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .about-section h2, .ai-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--miku-pink);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-section h2::after, .ai-section h2::after {
+            content: '01';
+            position: absolute;
+            top: -20px;
+            right: -30px;
+            font-size: 1rem;
+            color: var(--miku-teal);
+            border: 1px solid var(--miku-teal);
+            padding: 2px 5px;
+        }
+        .ai-section h2::after { content: 'AI'; color: var(--miku-pink); border-color: var(--miku-pink); }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        /* --- AI Features Styling --- */
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .ai-card {
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid var(--miku-teal);
+            padding: 25px;
+            position: relative;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(57, 197, 187, 0.1);
+        }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--miku-teal), var(--miku-pink));
+        }
+
+        .ai-title {
+            color: var(--miku-teal);
+            font-family: 'Orbitron';
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-display {
+            height: 200px;
+            overflow-y: auto;
+            background: #111;
+            border: 1px solid #333;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-bubble {
+            padding: 8px 12px;
+            border-radius: 4px;
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+
+        .chat-user {
+            align-self: flex-end;
+            background: var(--miku-gray);
+            border-left: 2px solid var(--miku-pink);
+            color: white;
+        }
+
+        .chat-miku {
+            align-self: flex-start;
+            background: rgba(57, 197, 187, 0.1);
+            border-left: 2px solid var(--miku-teal);
+            color: var(--miku-teal);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ai-input {
+            flex: 1;
+            background: #000;
+            border: 1px solid #444;
+            color: white;
+            padding: 10px;
+            font-family: 'M PLUS 1p';
+            outline: none;
+        }
+        .ai-input:focus { border-color: var(--miku-teal); }
+
+        .lyric-output {
+            margin-top: 15px;
+            padding: 15px;
+            background: #111;
+            border: 1px dashed var(--miku-pink);
+            color: #ddd;
+            font-style: italic;
+            min-height: 100px;
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--miku-dark);
+            background: var(--miku-teal);
+            border: 2px solid var(--miku-teal);
+            border-radius: 0; /* Sharp edges for cyber look */
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--miku-teal);
+            box-shadow: 0 0 15px var(--miku-teal);
+            text-shadow: 0 0 5px var(--miku-teal);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            clip-path: none;
+            border-radius: 2px;
+        }
+
+        .btn-pink {
+            background: var(--miku-pink);
+            border-color: var(--miku-pink);
+        }
+
+        .btn-pink:hover {
+            color: var(--miku-pink);
+            box-shadow: 0 0 15px var(--miku-pink);
+            text-shadow: 0 0 5px var(--miku-pink);
+            background: transparent;
+        }
+
+        /* Loading animation */
+        .loading-dots:after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60% { content: '...'; }
+            80%, 100% { content: ''; }
+        }
+
+        /* --- Contact Section --- */
+        .contact-section {
+            background: var(--miku-gray);
+            padding: 60px 20px;
+            margin-top: 50px;
+            position: relative;
+            border-top: 2px solid var(--miku-teal);
+            border-bottom: 2px solid var(--miku-teal);
+        }
+
+        /* Decorative visualizer bars */
+        .visualizer {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+            height: 30px;
+            align-items: flex-end;
+        }
+        .bar {
+            width: 8px;
+            background: var(--miku-teal);
+            animation: bounce 1s infinite ease-in-out;
+        }
+        .bar:nth-child(even) { background: var(--miku-pink); animation-duration: 1.2s; }
+        .bar:nth-child(odd) { animation-duration: 0.8s; }
+
+        @keyframes bounce {
+            0%, 100% { height: 5px; }
+            50% { height: 30px; }
+        }
+
+        /* --- Footer / Socials --- */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            background: #000;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            background: #333;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: transform 0.3s, background 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .social-btn.twitter:hover { background: #1DA1F2; border-color: white; box-shadow: 0 0 15px #1DA1F2; }
+        .social-btn.youtube:hover { background: #FF0000; border-color: white; box-shadow: 0 0 15px #FF0000; }
+        .social-btn.instagram:hover { background: #E1306C; border-color: white; box-shadow: 0 0 15px #E1306C; }
+        .social-btn.email:hover { background: var(--miku-teal); border-color: white; box-shadow: 0 0 15px var(--miku-teal); }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1rem; }
+            .container { padding: 40px 20px; }
+            .ai-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section with Carousel -->
+    <header>
+        <!-- Carousel Images -->
+        <div class="carousel-bg active" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hatsune_Miku_Expo_2014_in_Indonesia.jpg/1200px-Hatsune_Miku_Expo_2014_in_Indonesia.jpg');"></div>
+        <div class="carousel-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Hatsune_Miku_Expo_2016_in_Taiwan.jpg/1200px-Hatsune_Miku_Expo_2016_in_Taiwan.jpg');"></div>
+        <div class="carousel-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Hatsune_Miku_Expo_2018_Europe_in_Paris.jpg/1200px-Hatsune_Miku_Expo_2018_Europe_in_Paris.jpg');"></div>
+        
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+            <h1>Hatsune Miku</h1>
+            <div class="subtitle">VIRTUAL SINGER CV01</div>
+            <a href="#ai-zone" class="btn">Talk to Miku</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <div class="about-section">
+            <h2>WELCOME</h2>
+            <p class="about-text">
+                Welcome to the digital realm. Hatsune Miku is a singing voice synthesizer software developed by Crypton Future Media. 
+                She has performed at concerts worldwide as a virtual idol. Dive into the future of music where technology meets creativity.
+                <br><br>
+                <span style="color:var(--miku-teal); font-weight:bold;">39 MUSIC!</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- AI Feature Section -->
+    <section id="ai-zone" class="container" style="padding-top: 20px;">
+        <div class="ai-section">
+            <h2>MIKU'S DIGITAL LOUNGE</h2>
+            <p style="color: #aaa; margin-bottom: 20px;">Powered by Gemini API</p>
+            
+            <div class="ai-grid">
+                <!-- Feature 1: Chat with Miku -->
+                <div class="ai-card">
+                    <div class="ai-title"><i class="fas fa-comments"></i> ✨ Talk to Miku</div>
+                    <div class="chat-display" id="chatDisplay">
+                        <div class="chat-bubble chat-miku">Hello! I'm Miku! Let's chat about music! 🎵✨</div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="chatInput" class="ai-input" placeholder="Say hello..." onkeypress="if(event.key==='Enter') sendMessage()">
+                        <button class="btn btn-sm" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Lyric Generator -->
+                <div class="ai-card">
+                    <div class="ai-title"><i class="fas fa-music"></i> ✨ Lyric Spark</div>
+                    <p style="font-size: 0.9rem; color: #ccc; margin-bottom: 10px;">Give me a topic, and I'll write a song chorus!</p>
+                    <div class="input-group">
+                        <input type="text" id="lyricTopic" class="ai-input" placeholder="e.g., Summer Rain, Cyber Heart">
+                        <button class="btn btn-sm btn-pink" onclick="generateLyrics()">Write!</button>
+                    </div>
+                    <div id="lyricResult" class="lyric-output">Lyrics will appear here...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Email Section -->
+    <section class="contact-section">
+        <div class="container">
+            <!-- Decorative Visualizer -->
+            <div class="visualizer">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+
+            <h2 style="font-family:'Orbitron'; color:white; margin-bottom:20px;">CONTACT US</h2>
+            <p style="color:#aaa; margin-bottom:30px;">For collaborations, fan mail, and inquiries.</p>
+            
+            <a href="mailto:miku@example.com" class="btn btn-pink">
+                <i class="fas fa-envelope"></i> Send Email
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer & Social Media -->
+    <footer>
+        <div class="social-links">
+            <a href="#" class="social-btn youtube" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn twitter" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="social-btn instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn email" title="Spotify"><i class="fab fa-spotify"></i></a>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Crypton Future Media, INC. www.piapro.net<br>
+            Designed with <span style="color:var(--miku-pink)">&#10084;</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Gemini API Logic ---
+        const apiKey = ""; // Injected by environment
+
+        async function callGemini(userPrompt, systemInstruction) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            // Retry logic
+            for (let attempt = 0; attempt < 5; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "Miku is tuning her guitar... (Error parsing response)";
+                } catch (e) {
+                    console.error("Gemini API Error:", e);
+                    // Exponential backoff
+                    await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+                }
+            }
+            return "Connection lost to the virtual world. Please try again later! 🌐";
+        }
+
+        // --- Feature 1: Chat ---
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const display = document.getElementById('chatDisplay');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            // Add User Bubble
+            display.innerHTML += `<div class="chat-bubble chat-user">${text}</div>`;
+            input.value = '';
+            display.scrollTop = display.scrollHeight;
+
+            // Add Loading Bubble
+            const loadingId = 'loading-' + Date.now();
+            display.innerHTML += `<div id="${loadingId}" class="chat-bubble chat-miku loading-dots">Miku is thinking</div>`;
+            display.scrollTop = display.scrollHeight;
+
+            // Call API
+            const systemPrompt = "You are Hatsune Miku, the famous virtual singer. You are cheerful, energetic, and kind. You love leeks, singing, and your fans. Use emojis like 🎵, ✨, 💙, 🎤 often. Keep your responses concise (under 3 sentences) and conversational.";
+            const response = await callGemini(text, systemPrompt);
+
+            // Replace Loading with Response
+            const loadingEl = document.getElementById(loadingId);
+            if (loadingEl) loadingEl.remove();
+            
+            display.innerHTML += `<div class="chat-bubble chat-miku">${response}</div>`;
+            display.scrollTop = display.scrollHeight;
+        }
+
+        // --- Feature 2: Lyric Generator ---
+        async function generateLyrics() {
+            const topic = document.getElementById('lyricTopic').value.trim();
+            const resultArea = document.getElementById('lyricResult');
+            
+            if (!topic) {
+                resultArea.innerText = "Please enter a topic first! 🎤";
+                return;
+            }
+
+            resultArea.innerHTML = '<span class="loading-dots">Writing lyrics</span>';
+
+            const systemPrompt = "You are Hatsune Miku, a songwriter. Write a short, catchy song chorus (4-6 lines) based on the user's topic. Include a suggested tempo/genre at the top in brackets. Use music emojis.";
+            const userPrompt = `Write lyrics about: ${topic}`;
+            
+            const lyrics = await callGemini(userPrompt, systemPrompt);
+            resultArea.innerText = lyrics;
+        }
+
+
+        // --- Simple Carousel Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.carousel-bg');
+            let currentSlide = 0;
+            const intervalTime = 4000; // 4 seconds per slide
+
+            function nextSlide() {
+                // Remove active class from current
+                slides[currentSlide].classList.remove('active');
+                
+                // Calculate next index
+                currentSlide = (currentSlide + 1) % slides.length;
+                
+                // Add active class to next
+                slides[currentSlide].classList.add('active');
+            }
+
+            // Start loop
+            setInterval(nextSlide, intervalTime);
+        });
+    </script>
+</body>
+</html>
